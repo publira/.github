@@ -211,13 +211,8 @@
       matchPackageNames: ["sugar-high", "@sugar-high/**"],
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
-    // Next.js (https://github.com/vercel/next.js). From 16.5.0 its packages
-    // publish `repository` as an object whose `url` is the shorthand
-    // `vercel/next.js`, which Renovate expands only when `repository` is a
-    // string, so monorepo:nextjs no longer matches their source URL. The
-    // packages are listed by name because the @next scope also holds packages
-    // released from other repositories on version lines of their own, such as
-    // @next/safe-image-optimization.
+    // Next.js (https://github.com/vercel/next.js). monorepo:nextjs stopped
+    // matching in 16.5.0.
     {
       groupName: "nextjs monorepo",
       matchDatasources: ["npm"],
