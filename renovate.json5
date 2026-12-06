@@ -211,6 +211,16 @@
       matchPackageNames: ["sugar-high", "@sugar-high/**"],
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
+    // Next.js (https://github.com/vercel/next.js). From 16.5.0 its packages
+    // publish `repository` as an object whose `url` is the shorthand
+    // `vercel/next.js`, which Renovate expands only when `repository` is a
+    // string, so monorepo:nextjs no longer matches their source URL.
+    {
+      groupName: "nextjs monorepo",
+      matchDatasources: ["npm"],
+      matchPackageNames: ["@next/**", "eslint-config-next", "next"],
+      matchUpdateTypes: ["digest", "patch", "minor", "major"],
+    },
     // FlutterFire: each release pins firebase-ios-sdk exactly. Matched by source
     // URL because firebase_ui_* comes from firebase/FirebaseUI-Flutter.
     {
