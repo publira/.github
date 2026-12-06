@@ -212,7 +212,8 @@
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
     // Next.js (https://github.com/vercel/next.js). Since 16.5.0 its packages
-    // report no source URL for group:monorepos to match.
+    // report no source URL for group:monorepos to match. Listed by name
+    // because the @next scope also holds packages from other repositories.
     {
       groupName: "nextjs monorepo",
       matchDatasources: ["npm"],
