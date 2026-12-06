@@ -221,7 +221,6 @@
         "@next/bundle-analyzer",
         "@next/codemod",
         "@next/env",
-        "@next/eslint-plugin-next",
         "@next/mdx",
         "@next/playwright",
         "@next/plugin-storybook",
