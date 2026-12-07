@@ -178,6 +178,23 @@
       matchPackageNames: ["buf.build/connectrpc/go", "connectrpc.com/**"],
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
+    // opentelemetry-go (https://github.com/open-telemetry/opentelemetry-go) and
+    // opentelemetry-go-contrib
+    // (https://github.com/open-telemetry/opentelemetry-go-contrib).
+    // group:monorepos raises them as two groups, but a contrib release requires
+    // the opentelemetry-go release it was built against, so `go mod tidy` in
+    // either pull request rewrites the same go.mod and go.sum lines and the one
+    // merged second conflicts. Matched by the same source URLs as
+    // group:monorepos, whose two group names this rule replaces with one.
+    {
+      groupName: "opentelemetry-go and opentelemetry-go-contrib",
+      matchDatasources: ["go"],
+      matchSourceUrls: [
+        "https://github.com/open-telemetry/opentelemetry-go",
+        "https://github.com/open-telemetry/opentelemetry-go-contrib",
+      ],
+      matchUpdateTypes: ["digest", "patch", "minor", "major"],
+    },
     // protobuf.dart (https://github.com/google/protobuf.dart). Matched by name
     // because the plugin (v25.x) and runtime (6.x) version lines differ, and
     // the repository's other pub packages must stay out of the group.
