@@ -211,6 +211,32 @@
       matchPackageNames: ["sugar-high", "@sugar-high/**"],
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
+    // Next.js (https://github.com/vercel/next.js). Since 16.5.0 its packages
+    // report no source URL for group:monorepos to match. Listed by name
+    // because the @next scope also holds packages from other repositories.
+    {
+      groupName: "nextjs monorepo",
+      matchDatasources: ["npm"],
+      matchPackageNames: [
+        "@next/bundle-analyzer",
+        "@next/codemod",
+        "@next/env",
+        "@next/mdx",
+        "@next/playwright",
+        "@next/plugin-storybook",
+        "@next/polyfill-module",
+        "@next/polyfill-nomodule",
+        "@next/react-refresh-utils",
+        "@next/routing",
+        "@next/third-parties",
+        "@vercel/devlow-bench",
+        "create-next-app",
+        "eslint-config-next",
+        "next",
+        "next-rspack",
+      ],
+      matchUpdateTypes: ["digest", "patch", "minor", "major"],
+    },
     // FlutterFire: each release pins firebase-ios-sdk exactly. Matched by source
     // URL because firebase_ui_* comes from firebase/FirebaseUI-Flutter.
     {
