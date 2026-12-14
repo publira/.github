@@ -1,6 +1,6 @@
 {
   "name": "publira/.github",
-  "image": "ghcr.io/publira/base-images/publira-dev:2026.12.13@sha256:aebcdf40394d60bde49445993a7eae434de761c980dd058be2cce941e2030bfe",
+  "image": "ghcr.io/publira/base-images/publira-dev:2026.12.14@sha256:ef8a6f41d43a8dbcf02e0bdf4d771600784e0545347250b234ec2915bb7a4ab6",
   "features": {
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0.5": {}
   },
