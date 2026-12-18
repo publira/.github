@@ -38,6 +38,19 @@
     },
     {
       customType: "regex",
+      // The github-actions manager reads `container` and `services` images but
+      // no matrix value, so a job that runs one image per matrix entry names
+      // it there, digest-pinned, under a `# renovate: datasource=docker`
+      // comment. The image reference names the dependency, as it does in a
+      // Compose file.
+      description: "Update digest-pinned Docker images annotated in GitHub Actions workflow matrices",
+      managerFilePatterns: ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
+      matchStrings: [
+        "#\\s*renovate:\\s*datasource=(?<datasource>docker)\\s+[\\w-]+:\\s*(?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)@(?<currentDigest>sha256:[0-9a-f]{64})\\s",
+      ],
+    },
+    {
+      customType: "regex",
       // The npm manager does not read `devEngines` yet
       // (renovatebot/renovate#38067), so a repository that pins Node.js there
       // — where `pnpm/setup` reads it — would stop receiving updates for it.
