@@ -12,6 +12,21 @@
   customManagers: [
     {
       customType: "regex",
+      // Remove this manager once npm recognizes pnpm's gh-release: protocol.
+      // Match each dependency block first so aliases and unrelated metadata
+      // never become part of the GitHub release lookup.
+      description: "Update pnpm tools pinned to GitHub Releases",
+      managerFilePatterns: ["/(^|/)package\\.json$/"],
+      matchStringsStrategy: "recursive",
+      matchStrings: [
+        '"(?:dependencies|devDependencies|optionalDependencies)"\\s*:\\s*\\{[^{}]*\\}',
+        '"[^"]+"\\s*:\\s*"gh-release:(?<depName>[\\w.-]+/[\\w.-]+)@(?<currentValue>v?\\d+\\.\\d+\\.\\d+)"',
+      ],
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver-coerced",
+    },
+    {
+      customType: "regex",
       description: "Update annotated version variables in shell scripts",
       managerFilePatterns: ["/(^|/)[^/]+\\.sh$/"],
       matchStrings: [
