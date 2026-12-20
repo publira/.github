@@ -1,0 +1,11 @@
+prefix_rule(
+    pattern = ["pnpm", ["check", "fix"]],
+    decision = "allow",
+    justification = "Allow the repository's lint and format scripts.",
+    match = ["pnpm check", "pnpm fix"],
+    not_match = [
+        "pnpm install",
+        "pnpm dlx renovate-config-validator",
+        "pnpm --package=renovate dlx renovate-config-validator --strict renovate.json5",
+    ],
+)
