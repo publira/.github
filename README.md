@@ -30,7 +30,7 @@ pnpm check # format and lint
 pnpm fix   # apply fixes
 ```
 
-`pnpm install` also installs a [lefthook](https://github.com/evilmartians/lefthook) pre-commit hook that formats the staged JavaScript, TypeScript, CSS, JSON, Markdown, and YAML files with oxfmt. It does not lint them; `pnpm check` and CI do.
+`pnpm install` also installs a [lefthook](https://github.com/evilmartians/lefthook) pre-commit hook that formats the staged JavaScript, TypeScript, CSS, JSON, Markdown, and YAML files with oxfmt. It does not lint them; `pnpm check` and CI do. A `commit-msg` hook checks the commit message against [`@publira/commitlint-config`](https://github.com/publira/commitlint-config/tree/main/packages/commitlint-config#readme).
 
 ## Explore Our Ecosystem
 
