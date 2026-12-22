@@ -1,2 +1,5 @@
 allowBuilds:
   lefthook: true
+
+minimumReleaseAgeExclude:
+  - "@publira/*"
