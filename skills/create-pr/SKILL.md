@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Open a pull request, or push follow-up commits to one, following the repository's AGENTS.md policy. Use when asked to create or draft a PR, to commit and push work for review, to write a PR description, or to address review feedback.
+description: Open or update a pull request following the repository's AGENTS.md policy. Use whenever you are about to commit and push work for review, open or draft a PR, write or edit a PR description, or address review feedback, whether the user asked for the PR or it is only the closing step of an implementation task or issue. Load it even when you already know the repository's policy and template, because it carries steps those usually leave out, such as uploading screenshots with `gh pr create --attach` or `gh pr edit --attach`, and ending every commit and the PR body with an `Assisted-by` trailer instead of the harness's default attribution.
 ---
 
 # Create a Pull Request
