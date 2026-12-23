@@ -42,7 +42,7 @@ gh repo view --json defaultBranchRef --jq .defaultBranchRef.name
    - **Labels** the author applies on creation, such as a label that discloses AI assistance or one that sizes the review, and the script or rule that decides the value.
    - **Extra template sections**, such as upgrade notes for operators or release notes copied into a GitHub Release, and the CI job that fails when one is empty.
    - **Commit type semantics**, when a release tool reads the Conventional Commits type to choose the next version. Pick the type for what the change does to consumers, not for how it was written.
-   - **Splitting rules**, such as one pull request per layer for a change that spans a backend and a frontend, stacked with the tool the policy names.
+   - **Splitting rules**, such as one pull request per layer for a change that spans a backend and a frontend. When the policy splits this change, read **Stacked pull requests** below before creating a branch.
    - **Screenshots** of every screen a UI change touches, referenced from the body where each belongs and uploaded with the `--attach` flag of `gh pr create` and `gh pr edit`. The flag exists from GitHub CLI 2.99.0; check `gh --version` first, and with an older `gh` or a GitHub Enterprise Server host, upload the image by other means the policy or the user names and paste the resulting URL into the body instead.
    - **Verification order**, such as a build that must run before the tests because a generated or embedded artifact depends on it.
 
@@ -211,6 +211,74 @@ For every follow-up push:
 
 Reply to review comments in the same form as the original comment: a top-level comment gets a top-level reply, a line comment gets a threaded reply on that line. Never delete a posted comment.
 
+## Stacked pull requests
+
+The governing `AGENTS.md` decides whether and where a change is split: which changes are split into layers, which paths belong to each layer, and which edits ride with the lower layer. This section decides only how to build and ship the stack. When the policy does not split the change, open one pull request; never introduce a stack on your own.
+
+A stack is a chain of branches with one pull request each. The bottom layer is based on `main`, and every other layer on the branch below it. Everything above applies to each layer, except where the steps below replace a command. Where a separate skill for `gh stack` disagrees with this section, this section wins. The examples use two layers; a taller stack repeats the same steps.
+
+### Build the layers
+
+Install the `gh stack` extension, and let Git replay a conflict resolved in one layer in the layers above it:
+
+```bash
+gh extension install github/gh-stack
+git config rerere.enabled true
+```
+
+Create the bottom layer, commit its work, then branch the next layer from it:
+
+```bash
+gh stack init <lower-branch>   # creates the branch, or adopts an existing one
+# stage by path and commit the lower layer
+gh stack add <upper-branch>
+# stage by path and commit the upper layer
+```
+
+Always pass the branch names, because the bare commands open a prompt. Commit with `git add <path>` and `git commit --trailer` as described above, never with `gh stack add -Am`, which stages the whole tree.
+
+### Verify, rebase, and push
+
+- Treat each layer's diff as a pull request of its own. Check it out, run the verification for what it changes, and compute any label the policy sizes by diff from that layer alone: `git diff origin/main...<lower-branch>` for the bottom layer, `git diff <lower-branch>...<upper-branch>` for the one above. The lower layer must pass without the upper one.
+- `gh stack rebase` replaces `git rebase origin/main`. It fetches, rebases the bottom layer onto `main`, and replays every layer above. After resolving a conflict, stage the files by path and run `gh stack rebase --continue`; `gh stack rebase --abort` restores every layer. Verify again each layer that moved.
+- `gh stack rebase` refuses to start while the working tree has any uncommitted change, untracked files included. Stop and tell the user, as in **When the rebase refuses to start**; the throwaway checkout described there handles a single branch, not a stack.
+- `gh stack push` replaces `git push`, with or without `--force-with-lease`. It pushes every layer together and checks the lease of each.
+
+### Open and link the pull requests
+
+After `gh stack push`, open the layers from the bottom up, each with its own title, a body filled from the template, and the labels and issue links that are true for that layer:
+
+```bash
+gh pr create --head <lower-branch> --base main --title "..." --body-file <path>
+gh pr create --head <upper-branch> --base <lower-branch> --title "..." --body-file <path>
+gh stack link <lower-pr> <upper-pr>   # pull request numbers, bottom to top
+```
+
+- Do not open them with `gh stack submit --auto`, whose titles and bodies come from commits and branch names rather than from the template.
+- `gh stack link` is mandatory. A base branch alone does not make a pull request part of a stack, and CI that runs only for pull requests into `main` does not start on the upper layer until it is linked. The link is in place when the command reports that it created the stack, or, on a second run, that the stack is already up to date.
+- An upper layer opened before the link has not registered its `Fixes #123`, because GitHub reads closing keywords only on a pull request bound for the default branch. After linking, save the body of each upper layer once more with `gh pr edit <pr> --body-file <path>`, and confirm that `gh pr view <pr> --json closingIssuesReferences` names the issue. Delete the body files only then.
+- `gh stack view --json` then shows the pull request of each layer and whether a layer needs a rebase. It lists open pull requests whether or not they are linked, so it does not replace the check above.
+
+### Fix a layer
+
+A fix belongs to the layer that owns the code, not to the branch you happen to be on:
+
+```bash
+gh stack down                 # or: gh stack checkout <branch>
+# stage by path and commit the fix
+gh stack rebase --upstack     # replay the layers above onto it
+gh stack top
+gh stack push
+```
+
+`--upstack` leaves the layers below the current one where they are, so when `main` has moved, run the full `gh stack rebase` before pushing. Verify the fixed layer and every layer above it before the push.
+
+### Leave merging to the queue
+
+Where a merge queue guards `main`, never run `gh stack merge` or `gh pr merge`. A linked stack enters the queue through its top pull request, which takes every layer beneath it along. Do not suggest queueing the bottom layer first; that only adds a wait and a second CI run.
+
+When a lower layer has landed on its own, run `gh stack sync`. It rebases the remaining layers onto `main` without replaying the merged commits and pushes them, so verify those layers right after it.
+
 ## Validate the result
 
 Confirm all of the following, and report anything you could not satisfy:
@@ -222,6 +290,7 @@ Confirm all of the following, and report anything you could not satisfy:
 - the branch sits on the current `origin/main`, or, if you took the throwaway-checkout route, the remote branch does and you reported the local ref as not yet reconciled
 - no throwaway worktree is left behind (`git worktree list`) and no body file remains
 - every repository-specific requirement collected at the start is met: labels, extra sections, splitting, screenshots
+- for a stack, every layer's pull request is based on the branch below it, and `gh stack link` reported the stack as created or up to date
 - `gh pr view` shows the template's headings intact, an English Conventional Commits title, issue links that match the real relationship, the `Assisted-by:` trailer as the last line of the body, and no session link or footer anywhere in it
 
 Report the pull request URL, the commands you ran, the checklist items you left unchecked, and any file you deliberately left out of the commit.
