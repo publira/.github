@@ -4,7 +4,13 @@ This policy applies to every repository in the [Publira](https://github.com/publ
 
 ## Supported versions
 
-Publira's repositories do not yet publish tagged releases, so security fixes are made on the `main` branch of the affected repository. Report a vulnerability against `main`, and expect the fix to land there. Once a repository starts tagging releases, its own `SECURITY.md` will say which of them are supported.
+Which versions receive security fixes depends on whether the affected repository publishes releases and what it documents about them:
+
+- **A repository with a release or support policy**: that policy, in the repository's documentation, says which releases are supported. For [Publira](https://github.com/publira/publira) itself, see [Which releases receive fixes](https://github.com/publira/publira/blob/main/docs/en/2-deployments/10-releases.md#which-releases-receive-fixes). Report a vulnerability against a release the policy supports.
+- **A repository with releases but no such policy**: no particular release is promised a fix. Report a vulnerability against the newest release.
+- **A repository without releases**: security fixes are made on the `main` branch. Report a vulnerability against `main`.
+
+If you cannot tell whether the version you tested is supported, report the vulnerability anyway and name that version.
 
 ## Reporting a vulnerability
 
