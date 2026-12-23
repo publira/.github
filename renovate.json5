@@ -405,6 +405,32 @@
       matchPackageNames: ["buf.build/bufbuild/es", "buf.build/connectrpc/es"],
       minimumReleaseAge: "3 days",
     },
+    // pnpm refuses a `gh-release:` tool until its release is a day old
+    // (minimumReleaseAge), so an update raised before that has no matching
+    // pnpm-lock.yaml, and Renovate does not retry by itself once the day has
+    // passed. Three days is the wait npm packages already have.
+    {
+      description: "Hold updates of pnpm tools pinned to GitHub Releases as long as npm updates.",
+      matchDatasources: ["github-releases"],
+      matchFileNames: ["**/package.json"],
+      matchUpdateTypes: ["patch", "minor", "major"],
+      minimumReleaseAge: "3 days",
+    },
+    // A branch drops its pending upgrades as soon as one of the others is
+    // ready, so a pin that moves with a `gh-release:` tool has to wait as long
+    // as the tool: the golang-migrate Go module, whose age Renovate also counts
+    // from the GitHub Release, and the version sqlc stamps into generated code.
+    {
+      description: "Hold the pins that move together with a pnpm tool pinned to GitHub Releases as long as the tool.",
+      matchDatasources: ["github-releases", "go"],
+      matchPackageNames: [
+        "github.com/golang-migrate/migrate/**",
+        "golang-migrate/migrate",
+        "sqlc-dev/sqlc",
+      ],
+      matchUpdateTypes: ["patch", "minor", "major"],
+      minimumReleaseAge: "3 days",
+    },
     // renovate and lucide-react publish minor releases several times a week,
     // so their minor bumps would otherwise dominate the pull request queue.
     // Only minor updates wait for the weekly window; major and patch updates
