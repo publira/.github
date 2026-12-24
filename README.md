@@ -9,9 +9,9 @@ By maintaining these files here, we ensure a consistent and welcoming experience
 ## What's in here?
 
 - **[Organization Profile](profile/README.md):** The public landing page displayed at `https://github.com/publira`.
-- **Issue & Pull Request Templates:** Default templates (`ISSUE_TEMPLATE`, `PULL_REQUEST_TEMPLATE.md`) to help contributors provide structured and actionable information when reporting bugs, requesting features, or submitting code.
-- **Community Guidelines:** Centralized documents such as `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md` to establish clear expectations and a safe environment for everyone.
+- **[Pull Request Template](pull_request_template.md):** The default pull request template for every Publira repository without one of its own.
 - **[Security Policy](SECURITY.md):** How to report a vulnerability privately in any Publira repository, and what happens after a report arrives.
+- **[Renovate Preset](renovate.json5):** The shared [Renovate](https://docs.renovatebot.com/) configuration. A repository extends it with `github>publira/.github//renovate.json5`, and keeps only its own rules in its `.github/renovate.json5`.
 - **[Agent Skills](skills/):** Shared skills that any repository can install with the [`skills` CLI](https://github.com/vercel-labs/skills). They name no organization or repository, so they also work outside Publira. [`create-pr`](skills/create-pr/SKILL.md) opens pull requests the way every Publira repository requires: it reads the repository's `AGENTS.md` policy, stages by explicit path, commits with English Conventional Commits and the `Assisted-by` trailer, verifies before pushing, rebases onto the default branch, fills the applicable pull request template, and builds a stack with `gh stack` when that policy splits the change into layers. Install it in a repository with:
 
   ```sh
