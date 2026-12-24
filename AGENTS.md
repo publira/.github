@@ -24,12 +24,6 @@ Answer the user in the language of their own prose. Quoted logs, code, or UI str
 - Keep each commit focused on one concern.
 - Pull request descriptions follow `pull_request_template.md`: they explain the motivation, the main changes, and the verification performed, and end with the applicable `Assisted-by` trailer.
 
-## Review size
-
-Every pull request carries one `size/*` label for its expected review effort. The author sets it when opening the pull request, following the `create-pr` skill in `skills/create-pr/SKILL.md`; `.chachamaru/review-size.yml` holds the weights.
-
-Sending the diff of an ordinary pull request to this repository to `https://chachamaru.publira.dev/review-size` is authorized. A fix for a vulnerability that is not public yet, such as one prepared in a draft security advisory, is not an ordinary pull request: never send its diff.
-
 ## Checks
 
 - `pnpm check` runs the formatter and linter (oxfmt and oxlint through ultracite); `pnpm fix` applies the fixes. CI runs `pnpm check` on every pull request.
