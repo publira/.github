@@ -12,13 +12,13 @@ By maintaining these files here, we ensure a consistent and welcoming experience
 - **[Pull Request Template](pull_request_template.md):** The default pull request template for every Publira repository without one of its own.
 - **[Security Policy](SECURITY.md):** How to report a vulnerability privately in any Publira repository, and what happens after a report arrives.
 - **[Renovate Preset](renovate.json5):** The shared [Renovate](https://docs.renovatebot.com/) configuration. A repository extends it with `github>publira/.github//renovate.json5`, and keeps only its own rules in its `.github/renovate.json5`.
-- **[Agent Skills](skills/):** Shared skills that any repository can install with the [`skills` CLI](https://github.com/vercel-labs/skills). They name no organization or repository, so they also work outside Publira. [`create-pr`](skills/create-pr/SKILL.md) opens pull requests the way every Publira repository requires: it reads the repository's `AGENTS.md` policy, stages by explicit path, commits with English Conventional Commits and the `Assisted-by` trailer, verifies before pushing, rebases onto the default branch, fills the applicable pull request template, and builds a stack with `gh stack` when that policy splits the change into layers. Install it in a repository with:
+- **[Agent Skills](skills/):** Shared skills that any repository can install with the [`skills` CLI](https://github.com/vercel-labs/skills). They name no organization or repository, so they also work outside Publira. [`create-pr`](skills/create-pr/SKILL.md) opens pull requests the way every Publira repository requires: it reads the repository's `AGENTS.md` policy, stages by explicit path, commits with English Conventional Commits and the `Assisted-by` trailer, verifies before pushing, rebases onto the default branch, labels the review size where the policy authorizes scoring it, fills the applicable pull request template, and builds a stack with `gh stack` when that policy splits the change into layers. Install it in a repository with:
 
   ```sh
   npx skills add https://github.com/publira/.github --skill create-pr
   ```
 
-  The same command replaces a repository-specific `create-pr` skill, provided that the repository's own rules (labels, extra template sections, which changes are split into stacked layers, verification order) are stated in its `AGENTS.md`, which the shared skill reads.
+  The same command replaces a repository-specific `create-pr` skill, provided that the repository's own rules (labels, permission to send a diff to the review size service, extra template sections, which changes are split into stacked layers, verification order) are stated in its `AGENTS.md`, which the shared skill reads.
 
 ## Development
 
