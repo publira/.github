@@ -388,6 +388,15 @@
       matchUpdateTypes: ["patch", "minor", "major"],
       minimumReleaseAge: "3 days",
     },
+    // A license check that reads deps.dev, as publira/publira runs on
+    // Cargo.lock, fails on a crate released minutes ago: crates.io already has
+    // the release, but deps.dev records it, and with it the license, some time
+    // later. Three days is the wait npm packages already have.
+    {
+      description: "Hold updates of Rust crates as long as npm updates.",
+      matchDatasources: ["crate"],
+      minimumReleaseAge: "3 days",
+    },
     // renovate and lucide-react publish minor releases several times a week,
     // so their minor bumps would otherwise dominate the pull request queue.
     // Only minor updates wait for the weekly window; major and patch updates
