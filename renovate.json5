@@ -149,6 +149,7 @@
   // again after Renovate rewrites them, so its commits must not stop Renovate
   // from updating the branch.
   gitIgnoredAuthors: ["337675973+chachamaru-bot[bot]@users.noreply.github.com"],
+  labels: ["dependencies"],
   postUpdateOptions: ["gomodTidy", "npmDedupe", "pnpmDedupe"],
   // Flutter-related ignores (shared by consumer repos; do not re-declare locally):
   // - SDK exact pins: advance only by upgrading the Flutter SDK.
