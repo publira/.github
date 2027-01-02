@@ -298,10 +298,7 @@
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
     // zizmor-action runs only the scanner versions it ships a lock file for, so
-    // it can lag a scanner release. The github-actions manager reads the
-    // scanner from the action's `version` input as the Docker image. Major
-    // updates stay in the group: on a branch of its own, neither half would
-    // ever meet the other.
+    // the two move together, major updates included.
     {
       groupName: "zizmor",
       matchPackageNames: [
@@ -310,17 +307,9 @@
       ],
       separateMajorMinor: false,
     },
-    // Only the scanner waits for the other half. An action update alone is
-    // safe, since each release keeps the earlier lock files, and may be a
-    // security fix. A held scanner update is listed on the Dependency
-    // Dashboard under "Group Size Not Met", where its checkbox raises it once
-    // the pinned action supports it. Renovate counts updates, not packages, so
-    // the hold works only while a repository calls the action in one place.
-    //
-    // The action rejects a version with a digest, which docker:pinDigests from
-    // config:best-practices would add.
+    // An action update alone is safe, so only the scanner waits. The action
+    // rejects the digest that docker:pinDigests would add to the version.
     {
-      description: "Hold updates of the zizmor scanner until zizmor-action has one too, and keep its version free of a digest.",
       matchDepTypes: ["uses-with"],
       matchPackageNames: ["ghcr.io/zizmorcore/zizmor"],
       minimumGroupSize: 2,
