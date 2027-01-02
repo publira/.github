@@ -1,0 +1,7 @@
+name: Audit smoke test
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
