@@ -297,6 +297,24 @@
       ],
       matchUpdateTypes: ["digest", "patch", "minor", "major"],
     },
+    // zizmor-action runs only the scanner versions it ships a lock file for, so
+    // the two move together, major updates included.
+    {
+      groupName: "zizmor",
+      matchPackageNames: [
+        "ghcr.io/zizmorcore/zizmor",
+        "zizmorcore/zizmor-action",
+      ],
+      separateMajorMinor: false,
+    },
+    // An action update alone is safe, so only the scanner waits. The action
+    // rejects the digest that docker:pinDigests would add to the version.
+    {
+      matchDepTypes: ["uses-with"],
+      matchPackageNames: ["ghcr.io/zizmorcore/zizmor"],
+      minimumGroupSize: 2,
+      pinDigests: false,
+    },
     // The image has to move with the npm packages, but reports no source URL
     // for group:monorepos to match.
     {
